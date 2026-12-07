@@ -3,6 +3,8 @@
 __pycache__/
 *.pyc
 data/*.db*
+backend/data/
 data/uploads/
+data/reports/
 .pytest_cache/
 node_modules/
