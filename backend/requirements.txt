@@ -11,3 +11,6 @@ openpyxl
 python-docx
 pint
 python-multipart
+rank-bm25
+numpy
+scikit-learn

@@ -7,6 +7,7 @@ from . import config, db, agents_loader  # noqa: F401
 from .agents.document_extraction import register_document_file
 from .core import faults, registry
 from .pipelines import default_pipeline
+from .rag.retriever import hybrid_search
 from .workflows import graph
 
 
@@ -151,3 +152,15 @@ def list_metrics(run_id: str | None = None, doc_id: int | None = None):
     if doc_id is not None:
         return db.query("SELECT * FROM metrics WHERE doc_id=? ORDER BY id", (doc_id,))
     return db.query("SELECT * FROM metrics ORDER BY id DESC LIMIT 500")
+
+
+@app.get("/rag/search")
+def rag_search(
+    q: str,
+    top_k: int = 8,
+    period: str | None = None,
+    company: str | None = None,
+    facility: str | None = None,
+    source_type: str | None = None,
+):
+    return hybrid_search(q, top_k=top_k, period=period, company=company, facility=facility, source_type=source_type)
