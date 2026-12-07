@@ -1,0 +1,13 @@
+fastapi
+uvicorn[standard]
+pydantic>=2
+langgraph
+anthropic
+python-dotenv
+httpx
+pytest
+pdfplumber
+openpyxl
+python-docx
+pint
+python-multipart

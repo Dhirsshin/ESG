@@ -1,0 +1,1 @@
+"""Registered ESG platform agents."""
