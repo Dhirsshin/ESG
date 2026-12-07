@@ -18,6 +18,10 @@ class WFState(TypedDict, total=False):
     framework: str
     questionnaire_id: int
     plan: list
+    web_queries: list
+    research_notes: str
+    candidate_urls: list
+    scraped_sources: list
     documents: list
     evidence: list
     metrics: list
