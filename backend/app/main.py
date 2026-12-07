@@ -306,3 +306,13 @@ def list_compliance(run_id: str | None = None):
     for r in rows:
         r["evidence_ids"] = json.loads(r["evidence_ids"]) if r["evidence_ids"] else []
     return rows
+
+
+@app.get("/evaluation")
+def get_evaluation():
+    eval_path = config.ROOT.parent / "eval" / "results.json"
+    if not eval_path.exists():
+        eval_path = config.ROOT / "eval" / "results.json"
+    if not eval_path.exists():
+        return {"status": "not_run", "scores": {}}
+    return json.loads(eval_path.read_text(encoding="utf-8"))

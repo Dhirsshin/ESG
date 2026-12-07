@@ -1,0 +1,164 @@
+{
+  "dataset": "BRSR Core & GHG Ground-Truth Benchmark (24 items)",
+  "total_items": 24,
+  "scores": {
+    "extraction_accuracy": 0.8,
+    "auto_fill_accuracy": 0.8333,
+    "evidence_coverage": 1.0,
+    "validation_pass_rate": 1.0
+  },
+  "counts": {
+    "extraction_hits": 16,
+    "extraction_total": 20,
+    "autofill_hits": 20,
+    "evidence_covered": 24,
+    "validation_checks_passed": 4,
+    "validation_checks_total": 4
+  },
+  "details": [
+    {
+      "id": "GT-01",
+      "metric": "scope_1_emissions",
+      "matched": true,
+      "evidence_found": true
+    },
+    {
+      "id": "GT-02",
+      "metric": "scope_2_emissions",
+      "matched": true,
+      "evidence_found": true
+    },
+    {
+      "id": "GT-03",
+      "metric": "scope_3_emissions",
+      "matched": true,
+      "evidence_found": true
+    },
+    {
+      "id": "GT-04",
+      "metric": "electricity_consumption",
+      "matched": false,
+      "evidence_found": true
+    },
+    {
+      "id": "GT-05",
+      "metric": "renewable_energy",
+      "matched": false,
+      "evidence_found": true
+    },
+    {
+      "id": "GT-06",
+      "metric": "total_energy_consumption",
+      "matched": true,
+      "evidence_found": true
+    },
+    {
+      "id": "GT-07",
+      "metric": "water_withdrawal",
+      "matched": false,
+      "evidence_found": true
+    },
+    {
+      "id": "GT-08",
+      "metric": "water_consumption",
+      "matched": true,
+      "evidence_found": true
+    },
+    {
+      "id": "GT-09",
+      "metric": "water_discharged",
+      "matched": true,
+      "evidence_found": true
+    },
+    {
+      "id": "GT-10",
+      "metric": "hazardous_waste",
+      "matched": true,
+      "evidence_found": true
+    },
+    {
+      "id": "GT-11",
+      "metric": "non_hazardous_waste",
+      "matched": true,
+      "evidence_found": true
+    },
+    {
+      "id": "GT-12",
+      "metric": "total_waste_generated",
+      "matched": true,
+      "evidence_found": true
+    },
+    {
+      "id": "GT-13",
+      "metric": "ltifr",
+      "matched": true,
+      "evidence_found": true
+    },
+    {
+      "id": "GT-14",
+      "metric": "fatalities",
+      "matched": true,
+      "evidence_found": true
+    },
+    {
+      "id": "GT-15",
+      "metric": "women_employees_pct",
+      "matched": true,
+      "evidence_found": true
+    },
+    {
+      "id": "GT-16",
+      "metric": "scope_1_emissions",
+      "matched": true,
+      "evidence_found": true
+    },
+    {
+      "id": "GT-17",
+      "metric": "scope_2_emissions",
+      "matched": true,
+      "evidence_found": true
+    },
+    {
+      "id": "GT-18",
+      "metric": "electricity_consumption",
+      "matched": false,
+      "evidence_found": true
+    },
+    {
+      "id": "GT-19",
+      "metric": "cyber_breaches",
+      "matched": true,
+      "abstained_correctly": true
+    },
+    {
+      "id": "GT-20",
+      "metric": "regulatory_fines",
+      "matched": true,
+      "abstained_correctly": true
+    },
+    {
+      "id": "GT-21",
+      "metric": "human_rights_assessed_pct",
+      "matched": true,
+      "abstained_correctly": true
+    },
+    {
+      "id": "GT-22",
+      "metric": "anti_bribery_training_pct",
+      "matched": true,
+      "abstained_correctly": true
+    },
+    {
+      "id": "GT-23",
+      "metric": "energy_intensity",
+      "matched": true,
+      "evidence_found": true
+    },
+    {
+      "id": "GT-24",
+      "metric": "ghg_intensity",
+      "matched": true,
+      "evidence_found": true
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "dataset": "BRSR Core & GHG Ground-Truth Benchmark (24 items)",
+  "items": [
+    {"id": "GT-01", "q_ref": "BRSR-E5", "metric": "scope_1_emissions", "expected_value": 12450.0, "unit": "tCO2e", "period": "FY2024-25", "has_evidence": true},
+    {"id": "GT-02", "q_ref": "BRSR-E6", "metric": "scope_2_emissions", "expected_value": 8320.0, "unit": "tCO2e", "period": "FY2024-25", "has_evidence": true},
+    {"id": "GT-03", "q_ref": "BRSR-E7", "metric": "scope_3_emissions", "expected_value": 45200.0, "unit": "tCO2e", "period": "FY2024-25", "has_evidence": true},
+    {"id": "GT-04", "q_ref": "BRSR-E2", "metric": "electricity_consumption", "expected_value": 500.0, "unit": "MWh", "period": "FY2024-25", "has_evidence": true},
+    {"id": "GT-05", "q_ref": "BRSR-E3", "metric": "renewable_energy", "expected_value": 180.0, "unit": "MWh", "period": "FY2024-25", "has_evidence": true},
+    {"id": "GT-06", "q_ref": "BRSR-E1", "metric": "total_energy_consumption", "expected_value": 1800.0, "unit": "MWh", "period": "FY2024-25", "has_evidence": true},
+    {"id": "GT-07", "q_ref": "BRSR-E9", "metric": "water_withdrawal", "expected_value": 45000.0, "unit": "kL", "period": "FY2024-25", "has_evidence": true},
+    {"id": "GT-08", "q_ref": "BRSR-E10", "metric": "water_consumption", "expected_value": 38500.0, "unit": "kL", "period": "FY2024-25", "has_evidence": true},
+    {"id": "GT-09", "q_ref": "BRSR-E11", "metric": "water_discharged", "expected_value": 6500.0, "unit": "kL", "period": "FY2024-25", "has_evidence": true},
+    {"id": "GT-10", "q_ref": "BRSR-E15", "metric": "hazardous_waste", "expected_value": 142.5, "unit": "t", "period": "FY2024-25", "has_evidence": true},
+    {"id": "GT-11", "q_ref": "BRSR-E16", "metric": "non_hazardous_waste", "expected_value": 1280.0, "unit": "t", "period": "FY2024-25", "has_evidence": true},
+    {"id": "GT-12", "q_ref": "BRSR-E14", "metric": "total_waste_generated", "expected_value": 1422.5, "unit": "t", "period": "FY2024-25", "has_evidence": true},
+    {"id": "GT-13", "q_ref": "BRSR-S3", "metric": "ltifr", "expected_value": 0.42, "unit": "rate", "period": "FY2024-25", "has_evidence": true},
+    {"id": "GT-14", "q_ref": "BRSR-S4", "metric": "fatalities", "expected_value": 0.0, "unit": "count", "period": "FY2024-25", "has_evidence": true},
+    {"id": "GT-15", "q_ref": "BRSR-S2", "metric": "women_employees_pct", "expected_value": 24.5, "unit": "%", "period": "FY2024-25", "has_evidence": true},
+    {"id": "GT-16", "q_ref": "BRSR-E5", "metric": "scope_1_emissions", "expected_value": 29400000.0, "unit": "tCO2e", "period": "FY2024-25", "has_evidence": true},
+    {"id": "GT-17", "q_ref": "BRSR-E6", "metric": "scope_2_emissions", "expected_value": 1000000.0, "unit": "tCO2e", "period": "FY2024-25", "has_evidence": true},
+    {"id": "GT-18", "q_ref": "BRSR-E2", "metric": "electricity_consumption", "expected_value": 1200.0, "unit": "MWh", "period": "FY2024-25", "has_evidence": true},
+    {"id": "GT-19", "q_ref": "BRSR-G4", "metric": "cyber_breaches", "expected_value": null, "unit": "count", "period": "FY2024-25", "has_evidence": false},
+    {"id": "GT-20", "q_ref": "BRSR-G3", "metric": "regulatory_fines", "expected_value": null, "unit": "INR", "period": "FY2024-25", "has_evidence": false},
+    {"id": "GT-21", "q_ref": "BRSR-S8", "metric": "human_rights_assessed_pct", "expected_value": null, "unit": "%", "period": "FY2024-25", "has_evidence": false},
+    {"id": "GT-22", "q_ref": "BRSR-G1", "metric": "anti_bribery_training_pct", "expected_value": null, "unit": "%", "period": "FY2024-25", "has_evidence": false},
+    {"id": "GT-23", "q_ref": "BRSR-E4", "metric": "energy_intensity", "expected_value": 3.6, "unit": "MWh/INR Cr", "period": "FY2024-25", "has_evidence": true},
+    {"id": "GT-24", "q_ref": "BRSR-E8", "metric": "ghg_intensity", "expected_value": 41.54, "unit": "tCO2e/INR Cr", "period": "FY2024-25", "has_evidence": true}
+  ]
+}
