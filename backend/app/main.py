@@ -5,6 +5,7 @@ from fastapi import BackgroundTasks, FastAPI, File, Form, HTTPException, UploadF
 from pydantic import BaseModel
 from . import config, db, agents_loader  # noqa: F401
 from .agents.document_extraction import register_document_file
+from .agents.esg_mapping import load_or_create_questionnaire
 from .core import faults, registry
 from .pipelines import default_pipeline
 from .rag.retriever import hybrid_search
@@ -164,3 +165,74 @@ def rag_search(
     source_type: str | None = None,
 ):
     return hybrid_search(q, top_k=top_k, period=period, company=company, facility=facility, source_type=source_type)
+
+
+@app.get("/questionnaires")
+def list_questionnaires():
+    return db.query("SELECT * FROM questionnaires ORDER BY id DESC")
+
+
+@app.post("/questionnaires/upload")
+async def upload_questionnaire(file: UploadFile = File(...), framework: str = Form("BRSR")):
+    upload_dir = Path(config.UPLOAD_DIR)
+    upload_dir.mkdir(parents=True, exist_ok=True)
+    dest = upload_dir / Path(file.filename or "questionnaire.xlsx").name
+    dest.write_bytes(await file.read())
+    qid = load_or_create_questionnaire(dest)
+    return db.query_one("SELECT * FROM questionnaires WHERE id=?", (qid,))
+
+
+@app.get("/questionnaires/{qid}/answers")
+def questionnaire_answers(qid: int, run_id: str | None = None):
+    sql = (
+        "SELECT a.*, q.q_ref, q.text AS question_text, q.section, q.expected_type "
+        "FROM answers a JOIN questions q ON q.id = a.question_id "
+        "WHERE q.questionnaire_id=?"
+    )
+    params: list = [qid]
+    if run_id:
+        sql += " AND a.run_id=?"
+        params.append(run_id)
+    sql += " ORDER BY q.id, a.id DESC"
+    rows = db.query(sql, tuple(params))
+    for r in rows:
+        r["evidence"] = db.query(
+            "SELECT e.*, c.page_or_cell, d.filename FROM evidence e "
+            "LEFT JOIN chunks c ON c.id = e.chunk_id "
+            "LEFT JOIN documents d ON d.id = c.doc_id WHERE e.answer_id=?",
+            (r["id"],),
+        )
+    return rows
+
+
+@app.get("/answers/{aid}/lineage")
+def answer_lineage(aid: int):
+    ans = db.query_one(
+        "SELECT a.*, q.q_ref, q.text AS question_text, q.section, q.questionnaire_id "
+        "FROM answers a JOIN questions q ON q.id = a.question_id WHERE a.id=?",
+        (aid,),
+    )
+    if not ans:
+        raise HTTPException(404, "Answer not found")
+    agent_run = db.query_one("SELECT * FROM agent_runs WHERE id=?", (ans["agent_run_id"],)) if ans["agent_run_id"] else None
+    ev = db.query(
+        "SELECT e.*, c.text AS chunk_text, c.page_or_cell, c.doc_id, d.filename, d.source_type, "
+        "m.name AS metric_name, m.value AS metric_value, m.unit AS metric_unit, m.ref AS metric_ref "
+        "FROM evidence e "
+        "LEFT JOIN chunks c ON c.id = e.chunk_id "
+        "LEFT JOIN documents d ON d.id = c.doc_id "
+        "LEFT JOIN metrics m ON m.id = e.metric_id "
+        "WHERE e.answer_id=?",
+        (aid,),
+    )
+    calcs = db.query("SELECT * FROM calculations WHERE run_id=?", (ans["run_id"],))
+    conflicts = db.query("SELECT * FROM conflicts WHERE run_id=?", (ans["run_id"],))
+    approvals = db.query("SELECT * FROM approvals WHERE run_id=?", (ans["run_id"],))
+    return {
+        "answer": ans,
+        "agent_run": agent_run,
+        "evidence": ev,
+        "calculations": calcs,
+        "conflicts": conflicts,
+        "approvals": approvals,
+    }
