@@ -88,9 +88,4 @@ Latest evaluation results (`eval/results.json`):
 - **Validation Pass Rate:** `100.0%` (`4/4`)
 - **Unit & Integration Tests:** `22/22` passing
 
-## Demo Video Script
-1. **Document Upload & Workflow Start:** Open **Run Workflow**, upload `tatasteel_ir_2025.pdf` / `epa_ghg_emission_factors.xlsx`, and start a workflow.
-2. **Live Monitoring:** Switch to **Live Workflow** and **Monitoring** to show real-time agent traces, tokens, latency, and audit log.
-3. **Questionnaire & Lineage:** Open **Questionnaire** to view auto-filled BRSR answers with confidence and source refs, then inspect an Answer ID in **Lineage Drawer** (`question -> agent_run -> evidence -> calculation -> answer`).
-4. **Conflict Detection & Approval:** Open **Conflicts & Approvals**, inspect a flagged mismatch (`value_mismatch` / `actual_vs_estimated`), approve a resolution, and click **Resume Paused Workflow**.
-5. **Failure Recovery:** Open **Failure Recovery**, inject a fault into `calculation`, run a workflow (watch 3 retries and failure), clear the fault, and click **Resume Workflow** (completed nodes are skipped via checkpoint).
+
