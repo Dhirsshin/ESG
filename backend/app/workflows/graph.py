@@ -29,6 +29,7 @@ class WFState(TypedDict, total=False):
     errors: list
     approvals: list
     completed: list
+    paused: bool
 
 
 def build_graph(agent_names: list[str]):
@@ -62,9 +63,14 @@ def execute(run_id: str):
     db.execute("UPDATE workflow_runs SET status='running', failed_node=NULL, error=NULL WHERE id=?", (run_id,))
     try:
         final = build_graph(pipeline).invoke(state)
-        db.execute("UPDATE workflow_runs SET status='completed', ended_at=?, checkpoint=? WHERE id=?",
-                   (db.now(), db.dumps(final, 5_000_000), run_id))
-        db.audit(run_id, "workflow", run_id, "completed")
+        if final.get("paused"):
+            db.execute("UPDATE workflow_runs SET status='paused', checkpoint=? WHERE id=?",
+                       (db.dumps(final, 5_000_000), run_id))
+            db.audit(run_id, "workflow", run_id, "paused")
+        else:
+            db.execute("UPDATE workflow_runs SET status='completed', ended_at=?, checkpoint=? WHERE id=?",
+                       (db.now(), db.dumps(final, 5_000_000), run_id))
+            db.audit(run_id, "workflow", run_id, "completed")
     except AgentFailure as e:
         db.execute("UPDATE workflow_runs SET status='failed', failed_node=?, error=?, ended_at=? WHERE id=?",
                    (e.agent, repr(e.cause), db.now(), run_id))
@@ -76,9 +82,14 @@ def execute(run_id: str):
 
 
 def resume(run_id: str, actor: str = "user"):
-    row = db.query_one("SELECT status FROM workflow_runs WHERE id=?", (run_id,))
+    row = db.query_one("SELECT status, checkpoint FROM workflow_runs WHERE id=?", (run_id,))
     if not row or row["status"] not in ("failed", "paused"):
         raise ValueError("Only failed or paused workflows can be resumed")
+    if row["checkpoint"]:
+        ckpt = json.loads(row["checkpoint"])
+        if ckpt.get("paused"):
+            ckpt["paused"] = False
+            db.execute("UPDATE workflow_runs SET checkpoint=? WHERE id=?", (db.dumps(ckpt, 5_000_000), run_id))
     faults.clear()  # demo: operator fixes the cause, then resumes
     db.audit(run_id, "workflow", run_id, "resumed", actor)
     execute(run_id)

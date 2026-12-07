@@ -1,0 +1,101 @@
+framework: BRSR
+version: "2024-Core"
+requirements:
+  - id: BRSR-P6-E1
+    title: Total Scope 1 GHG Emissions Disclosure
+    q_ref: BRSR-E5
+    metric: scope_1_emissions
+    applicability:
+      listed_only: true
+    materiality:
+      default: true
+    mandatory: true
+    rule:
+      min_value: 0
+
+  - id: BRSR-P6-E2
+    title: Total Scope 2 GHG Emissions Disclosure
+    q_ref: BRSR-E6
+    metric: scope_2_emissions
+    applicability:
+      listed_only: true
+    materiality:
+      default: true
+    mandatory: true
+    rule:
+      min_value: 0
+
+  - id: BRSR-P6-E3
+    title: Electricity Consumption Disclosure
+    q_ref: BRSR-E2
+    metric: electricity_consumption
+    applicability:
+      listed_only: true
+    materiality:
+      default: true
+    mandatory: true
+    rule:
+      min_value: 0
+
+  - id: BRSR-P6-W1
+    title: Water Withdrawal Disclosure
+    q_ref: BRSR-E9
+    metric: water_withdrawal
+    applicability:
+      listed_only: true
+      exclude_sectors: ["pure_software_remote"]
+    materiality:
+      default: true
+    mandatory: true
+    rule:
+      min_value: 0
+
+  - id: BRSR-P3-S1
+    title: Zero Work-Related Fatalities
+    q_ref: BRSR-S4
+    metric: fatalities
+    applicability:
+      listed_only: false
+    materiality:
+      default: true
+    mandatory: true
+    rule:
+      max_value: 0
+
+  - id: BRSR-P3-S2
+    title: Lost Time Injury Frequency Rate (LTIFR)
+    q_ref: BRSR-S3
+    metric: ltifr
+    applicability:
+      listed_only: true
+    materiality:
+      default: true
+    mandatory: true
+    rule:
+      min_value: 0
+
+  - id: BRSR-P3-D1
+    title: Women Workforce Representation
+    q_ref: BRSR-S2
+    metric: women_employees_pct
+    applicability:
+      listed_only: true
+    materiality:
+      default: true
+    mandatory: false
+    rule:
+      min_value: 0
+      max_value: 100
+
+  - id: BRSR-P6-W2
+    title: Hazardous Waste Management
+    q_ref: BRSR-E15
+    metric: hazardous_waste
+    applicability:
+      listed_only: true
+      sectors: ["manufacturing", "steel", "chemicals", "energy", "industrial"]
+    materiality:
+      default: true
+    mandatory: true
+    rule:
+      min_value: 0

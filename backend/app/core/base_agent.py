@@ -33,7 +33,7 @@ class BaseAgent:
     def __call__(self, state: dict) -> dict:
         run_id = state["run_id"]
         done = list(state.get("completed", []))
-        if self.name in done:           # resume: skip finished work
+        if self.name in done or state.get("paused"):  # resume or paused: skip
             return {}
         last_exc: Exception | None = None
         for attempt in range(1, config.MAX_RETRIES + 1):

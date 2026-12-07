@@ -32,6 +32,13 @@ class FaultReq(BaseModel):
     agent: str | None = None  # None => clear all
 
 
+class ResolveConflictReq(BaseModel):
+    resolved_value: str
+    resolved_by: str = "reviewer"
+    decision: str = "approved"
+    note: str = ""
+
+
 @app.get("/health")
 def health():
     return {"ok": True}
@@ -254,3 +261,48 @@ def list_calculations(run_id: str | None = None):
 @app.get("/emission-factors")
 def list_emission_factors():
     return seed_emission_factors()
+
+
+@app.get("/conflicts")
+def list_conflicts(run_id: str | None = None):
+    rows = (
+        db.query("SELECT * FROM conflicts WHERE run_id=? ORDER BY id", (run_id,))
+        if run_id
+        else db.query("SELECT * FROM conflicts ORDER BY id DESC LIMIT 200")
+    )
+    for r in rows:
+        r["candidates"] = json.loads(r["candidates"]) if r["candidates"] else []
+    return rows
+
+
+@app.post("/conflicts/{cid}/resolve")
+def resolve_conflict(cid: int, req: ResolveConflictReq):
+    row = db.query_one("SELECT * FROM conflicts WHERE id=?", (cid,))
+    if not row:
+        raise HTTPException(404, "Conflict not found")
+    now = db.now()
+    db.execute(
+        "UPDATE conflicts SET status='resolved', resolved_value=?, resolved_by=?, resolved_at=? WHERE id=?",
+        (req.resolved_value, req.resolved_by, now, cid),
+    )
+    db.execute(
+        "INSERT INTO approvals(run_id,conflict_id,user,decision,note,at) VALUES(?,?,?,?,?,?)",
+        (row["run_id"], cid, req.resolved_by, req.decision, req.note, now),
+    )
+    open_left = db.query("SELECT id FROM conflicts WHERE run_id=? AND status='open'", (row["run_id"],))
+    if not open_left:
+        db.execute("UPDATE answers SET status='answered' WHERE run_id=? AND status='Needs review'", (row["run_id"],))
+    db.audit(row["run_id"], "conflict", cid, "resolved", req.resolved_by, {"resolved_value": req.resolved_value})
+    return db.query_one("SELECT * FROM conflicts WHERE id=?", (cid,))
+
+
+@app.get("/compliance")
+def list_compliance(run_id: str | None = None):
+    rows = (
+        db.query("SELECT * FROM compliance_findings WHERE run_id=? ORDER BY id", (run_id,))
+        if run_id
+        else db.query("SELECT * FROM compliance_findings ORDER BY id DESC LIMIT 200")
+    )
+    for r in rows:
+        r["evidence_ids"] = json.loads(r["evidence_ids"]) if r["evidence_ids"] else []
+    return rows
