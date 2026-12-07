@@ -7,6 +7,7 @@ from . import config, db, agents_loader  # noqa: F401
 from .agents.document_extraction import register_document_file
 from .agents.esg_mapping import load_or_create_questionnaire
 from .core import faults, registry
+from .engines.emission_factors import seed_emission_factors
 from .pipelines import default_pipeline
 from .rag.retriever import hybrid_search
 from .workflows import graph
@@ -236,3 +237,20 @@ def answer_lineage(aid: int):
         "conflicts": conflicts,
         "approvals": approvals,
     }
+
+
+@app.get("/calculations")
+def list_calculations(run_id: str | None = None):
+    rows = (
+        db.query("SELECT * FROM calculations WHERE run_id=? ORDER BY id", (run_id,))
+        if run_id
+        else db.query("SELECT * FROM calculations ORDER BY id DESC LIMIT 200")
+    )
+    for r in rows:
+        r["inputs"] = json.loads(r["inputs"]) if r["inputs"] else {}
+    return rows
+
+
+@app.get("/emission-factors")
+def list_emission_factors():
+    return seed_emission_factors()

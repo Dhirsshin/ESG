@@ -1,0 +1,74 @@
+[
+  {
+    "name": "grid_electricity_india",
+    "value": 0.716,
+    "unit": "tCO2e/MWh",
+    "region": "India",
+    "source": "CEA India CO2 Baseline Database v19.0",
+    "year": 2024,
+    "version": "v19.0-2024"
+  },
+  {
+    "name": "grid_electricity_us",
+    "value": 0.386,
+    "unit": "tCO2e/MWh",
+    "region": "US",
+    "source": "US EPA eGRID / GHG Emission Factors Hub",
+    "year": 2024,
+    "version": "2024.1"
+  },
+  {
+    "name": "renewable_ppa_zero",
+    "value": 0.0,
+    "unit": "tCO2e/MWh",
+    "region": "Global",
+    "source": "GHG Protocol Scope 2 Guidance (RECs/PPA)",
+    "year": 2024,
+    "version": "2024.1"
+  },
+  {
+    "name": "diesel_stationary",
+    "value": 0.00268779,
+    "unit": "tCO2e/L",
+    "region": "Global",
+    "source": "UK DEFRA/DESNZ GHG Conversion Factors",
+    "year": 2024,
+    "version": "2024.1"
+  },
+  {
+    "name": "petrol_mobile",
+    "value": 0.00231495,
+    "unit": "tCO2e/L",
+    "region": "Global",
+    "source": "UK DEFRA/DESNZ GHG Conversion Factors",
+    "year": 2024,
+    "version": "2024.1"
+  },
+  {
+    "name": "natural_gas",
+    "value": 0.18293,
+    "unit": "tCO2e/MWh",
+    "region": "Global",
+    "source": "UK DEFRA/DESNZ GHG Conversion Factors",
+    "year": 2024,
+    "version": "2024.1"
+  },
+  {
+    "name": "business_travel_air_short",
+    "value": 0.00015573,
+    "unit": "tCO2e/pkm",
+    "region": "Global",
+    "source": "UK DEFRA/DESNZ GHG Conversion Factors",
+    "year": 2024,
+    "version": "2024.1"
+  },
+  {
+    "name": "purchased_goods_spend",
+    "value": 0.00025,
+    "unit": "tCO2e/USD",
+    "region": "Global",
+    "source": "US EPA USEEIO / GHG Emission Factors Hub",
+    "year": 2024,
+    "version": "2024.1"
+  }
+]
