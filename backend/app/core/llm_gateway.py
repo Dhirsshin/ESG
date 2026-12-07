@@ -1,5 +1,6 @@
 """Single entry point for every LLM call. Logs tokens, latency, cost, retries, errors."""
-import json, re, time
+import json, os, re, time
+import httpx
 from pydantic import BaseModel, ValidationError
 from .. import config, db
 from .context import current
@@ -17,6 +18,32 @@ class LLMGateway:
             self._client = anthropic.Anthropic()
         return self._client
 
+    def _use_gemini(self) -> bool:
+        if self._client is not None:
+            return False
+        prov = os.getenv("LLM_PROVIDER", "").lower()
+        return prov == "gemini" or self.model.lower().startswith("gemini")
+
+    def _call_gemini(self, prompt: str, system: str, max_tokens: int) -> tuple[str, int, int]:
+        api_key = os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY")
+        if not api_key:
+            raise RuntimeError("GEMINI_API_KEY is not set")
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{self.model}:generateContent"
+        body: dict = {
+            "contents": [{"role": "user", "parts": [{"text": prompt}]}],
+            "generationConfig": {"maxOutputTokens": max_tokens},
+        }
+        if system:
+            body["systemInstruction"] = {"parts": [{"text": system}]}
+        r = httpx.post(url, params={"key": api_key}, json=body, timeout=60)
+        if r.status_code != 200:
+            raise RuntimeError(f"Gemini API {r.status_code}: {r.text[:400]}")
+        data = r.json()
+        parts = data.get("candidates", [{}])[0].get("content", {}).get("parts", [])
+        text = "".join(p.get("text", "") for p in parts)
+        usage = data.get("usageMetadata", {})
+        return text, int(usage.get("promptTokenCount", 0)), int(usage.get("candidatesTokenCount", 0))
+
     def _log(self, ctx, t0, tin, tout, status, error=None):
         cost = (tin * config.PRICE_IN_PER_MTOK + tout * config.PRICE_OUT_PER_MTOK) / 1_000_000
         db.execute(
@@ -31,11 +58,15 @@ class LLMGateway:
         for attempt in range(1, config.LLM_MAX_RETRIES + 1):
             t0 = time.perf_counter()
             try:
-                resp = self.client.messages.create(
-                    model=self.model, max_tokens=max_tokens, system=system,
-                    messages=[{"role": "user", "content": prompt}])
-                text = "".join(b.text for b in resp.content if getattr(b, "type", "") == "text")
-                self._log(ctx, t0, resp.usage.input_tokens, resp.usage.output_tokens, "ok")
+                if self._use_gemini():
+                    text, tin, tout = self._call_gemini(prompt, system, max_tokens)
+                else:
+                    resp = self.client.messages.create(
+                        model=self.model, max_tokens=max_tokens, system=system,
+                        messages=[{"role": "user", "content": prompt}])
+                    text = "".join(b.text for b in resp.content if getattr(b, "type", "") == "text")
+                    tin, tout = resp.usage.input_tokens, resp.usage.output_tokens
+                self._log(ctx, t0, tin, tout, "ok")
                 return text
             except Exception as e:
                 last = e
